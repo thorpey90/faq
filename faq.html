@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ</title>
+  <style>
+
+    /* ============================================================
+       APPLE DESIGN SYSTEM
+       Typography + Colour + Spacing + Rhythm
+    ============================================================ */
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+      --color-bg-primary:            #f5f5f7;
+      --color-bg-secondary:          #ffffff;
+      --color-text-primary:          #1d1d1f;
+      --color-text-secondary:        #6e6e73;
+      --color-text-tertiary:         #86868b;
+      --color-link:                  #0066cc;
+      --color-link-hover:            #0077ed;
+      --color-border:                #d2d2d7;
+
+      --space-1:   8px;
+      --space-2:   16px;
+      --space-3:   24px;
+      --space-4:   32px;
+      --space-6:   48px;
+      --space-8:   64px;
+      --space-10:  80px;
+      --space-16:  128px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-bg-primary:   #000000;
+        --color-bg-secondary: #1c1c1e;
+        --color-text-primary: #f5f5f7;
+        --color-text-secondary: #a1a1a6;
+        --color-text-tertiary:  #6e6e73;
+        --color-link:         #2997ff;
+        --color-link-hover:   #59b0ff;
+        --color-border:       #424245;
+      }
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: var(--color-bg-primary);
+    }
+
+    h2 {
+      font-size: clamp(21px, 2.5vw, 28px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: var(--color-text-primary);
+      text-align: center;
+      max-width: 520px;
+    }
+    p {
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--color-text-secondary);
+      text-align: center;
+      max-width: 440px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left:  clamp(var(--space-2), 5vw, var(--space-8));
+      padding-right: clamp(var(--space-2), 5vw, var(--space-8));
+    }
+
+    /* ============================================================
+       FAQ SECTION
+    ============================================================ */
+
+    .faq-section {
+      background: var(--color-bg-primary);
+      padding: clamp(var(--space-8), 8vw, 100px) 0;
+    }
+
+    .faq-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-6);
+    }
+
+    /* Section heading */
+    .faq-heading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    /* Expand all control */
+    .faq-controls {
+      width: min(720px, 100%);
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: -12px;
+    }
+    .expand-all-btn {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-link);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      transition: color 0.15s ease;
+    }
+    .expand-all-btn:hover { color: var(--color-link-hover); }
+
+    /* Accordion */
+    .accordion {
+      width: min(720px, 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Each item */
+    .faq-item {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .faq-item.open {
+      border-color: var(--color-link);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Question row */
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding: 18px 24px;
+      cursor: pointer;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s ease;
+      user-select: none;
+    }
+    .faq-item.open .faq-question {
+      border-bottom-color: var(--color-border);
+    }
+
+    .faq-question-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      line-height: 1.4;
+    }
+
+    .faq-icon {
+      font-size: 22px;
+      font-weight: 300;
+      line-height: 1;
+      flex-shrink: 0;
+      color: var(--color-text-secondary);
+      transition: color 0.15s ease;
+      width: 20px;
+      text-align: center;
+    }
+    .faq-item.open .faq-icon {
+      color: var(--color-link);
+    }
+
+    /* Answer panel */
+    .faq-answer {
+      display: none;
+      padding: 18px 24px;
+      background: var(--color-bg-primary);
+    }
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+    .faq-answer p {
+      font-size: 15px;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+      text-align: left;
+      max-width: 100%;
+      margin: 0;
+    }
+
+  </style>
+</head>
+<body>
+
+  <section class="faq-section">
+    <div class="container">
+      <div class="faq-inner">
+
+        <!-- Heading -->
+        <div class="faq-heading">
+          <h2>Frequently asked questions</h2>
+          <p>Everything you need to know before you get started. Can't find your answer? Get in touch.</p>
+        </div>
+
+        <!-- Expand all -->
+        <div class="faq-controls">
+          <button class="expand-all-btn" id="expand-all-btn" onclick="toggleAll()">Expand all</button>
+        </div>
+
+        <!-- Accordion -->
+        <div class="accordion" id="accordion">
+
+          <div class="faq-item open" onclick="toggleItem(this)" aria-expanded="true">
+            <div class="faq-question">
+              <span class="faq-question-text">How long does each module take to complete?</span>
+              <span class="faq-icon">−</span>
+            </div>
+            <div class="faq-answer">
+              <p>This is the answer to the question. Each module is designed to be completed in your own time, with most learners spending around 20–30 minutes per module. You can pause and return whenever it suits you — progress is saved automatically.</p>
+            </div>
+          </div>
+
+          <div class="faq-item" onclick="toggleItem(this)" aria-expanded="false">
+            <div class="faq-question">
+              <span class="faq-question-text">Is this course accredited for CPD / professional development hours?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+              <p>This is the answer to the question. Yes — this course is recognised for CPD hours. On completion you'll receive a certificate you can submit as evidence of professional development. Check with your professional body for specific requirements.</p>
+            </div>
+          </div>
+
+          <div class="faq-item" onclick="toggleItem(this)" aria-expanded="false">
+            <div class="faq-question">
+              <span class="faq-question-text">Can I access it on my phone or tablet?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+              <p>This is the answer to the question. Yes — the course is fully responsive and works across desktop, tablet, and mobile. We recommend a screen size of at least 5 inches for the best reading experience.</p>
+            </div>
+          </div>
+
+          <div class="faq-item" onclick="toggleItem(this)" aria-expanded="false">
+            <div class="faq-question">
+              <span class="faq-question-text">What is your refund policy?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+              <p>This is the answer to the question. We offer a 14-day refund if you haven't completed more than 20% of the course. Just get in touch and we'll sort it out — no questions asked.</p>
+            </div>
+          </div>
+
+          <div class="faq-item" onclick="toggleItem(this)" aria-expanded="false">
+            <div class="faq-question">
+              <span class="faq-question-text">Is this suitable for all Allied Health professionals?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+              <p>This is the answer to the question. Yes — the content has been developed with input from speech pathologists, occupational therapists, psychologists, and support workers. If you work with people who use AAC or social stories, this course is for you.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function toggleItem(item) {
+      const isOpen = item.classList.contains('open');
+      item.classList.toggle('open', !isOpen);
+      item.setAttribute('aria-expanded', !isOpen);
+      item.querySelector('.faq-icon').textContent = isOpen ? '+' : '−';
+      updateExpandBtn();
+    }
+
+    function toggleAll() {
+      const items = document.querySelectorAll('.faq-item');
+      const allOpen = [...items].every(i => i.classList.contains('open'));
+      items.forEach(item => {
+        item.classList.toggle('open', !allOpen);
+        item.setAttribute('aria-expanded', !allOpen);
+        item.querySelector('.faq-icon').textContent = allOpen ? '+' : '−';
+      });
+      document.getElementById('expand-all-btn').textContent = allOpen ? 'Expand all' : 'Collapse all';
+    }
+
+    function updateExpandBtn() {
+      const items = document.querySelectorAll('.faq-item');
+      const allOpen = [...items].every(i => i.classList.contains('open'));
+      document.getElementById('expand-all-btn').textContent = allOpen ? 'Collapse all' : 'Expand all';
+    }
+  </script>
+
+</body>
+</html>
